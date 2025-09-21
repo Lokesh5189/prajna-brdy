@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Moments - Step 5</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts-bg">
+        <div class="bg-heart bg-heart-1">♥</div>
+        <div class="bg-heart bg-heart-2">♥</div>
+        <div class="bg-heart bg-heart-3">♥</div>
+        <div class="bg-heart bg-heart-4">♥</div>
+        <div class="bg-heart bg-heart-5">♥</div>
+        <div class="bg-heart bg-heart-6">♥</div>
+        <div class="bg-heart bg-heart-7">♥</div>
+        <div class="bg-heart bg-heart-8">♥</div>
+        <div class="bg-heart bg-heart-9">♥</div>
+        <div class="bg-heart bg-heart-10">♥</div>
+    </div>
+
+    <div class="container">
+        <div class="birthday-card step5-card">
+            <div class="card-header">
+                <div class="progress-bar">
+                    <div class="progress-fill step5-progress"></div>
+                </div>
+            </div>
+            
+            <div class="greeting-content">
+                <h1 class="birthday-title step5-title">Our Special Moments</h1>
+                <p class="subtitle step5-subtitle">Some memories I'll cherish forever...</p>
+            </div>
+            
+            <!-- Floating Images Container -->
+            <div class="floating-images-container">
+                <!-- Left Photo Frame -->
+                <div class="photo-frame photo-left" id="photo1">
+                    <div class="photo-content">
+                        <div class="photo-image">
+                            <img src="lp.jpg" alt="Our First photo" class="photo-img">
+                        </div>
+                        <div class="photo-caption">Our First photo</div>
+                    </div>
+                </div>
+                
+                <!-- Right Photo Frame -->
+                <div class="photo-frame photo-right" id="photo2">
+                    <div class="photo-content">
+                        <div class="photo-image">
+                            <img src="prajna1.jpg" alt="Happy Birthday" class="photo-img">
+                        </div>
+                        <div class="photo-caption">Happy Birthday</div>
+                        <div class="photo-caption-small">happy birday</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="continue-button" onclick="nextStep()">Your Final Surprise</button>
+        </div>
+    </div>
+
+    <script>
+        // Animate photos floating from top
+        function animatePhotos() {
+            const photo1 = document.getElementById('photo1');
+            const photo2 = document.getElementById('photo2');
+            
+            // Reset positions
+            photo1.style.transform = 'translateY(-100px) rotate(-15deg)';
+            photo2.style.transform = 'translateY(-100px) rotate(15deg)';
+            photo1.style.opacity = '0';
+            photo2.style.opacity = '0';
+            
+            // Animate photo1 first
+            setTimeout(() => {
+                photo1.style.transition = 'all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                photo1.style.transform = 'translateY(0) rotate(-15deg)';
+                photo1.style.opacity = '1';
+            }, 500);
+            
+            // Animate photo2 with delay
+            setTimeout(() => {
+                photo2.style.transition = 'all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                photo2.style.transform = 'translateY(0) rotate(15deg)';
+                photo2.style.opacity = '1';
+            }, 800);
+            
+            // Add gentle floating animation after landing
+            setTimeout(() => {
+                photo1.style.animation = 'photoFloat 3s ease-in-out infinite';
+                photo2.style.animation = 'photoFloat 3s ease-in-out infinite 0.5s';
+            }, 2000);
+        }
+        
+        // Start animation when page loads
+        window.addEventListener('load', () => {
+            setTimeout(animatePhotos, 1000);
+        });
+        
+        function nextStep() {
+            window.location.href = 'step6.html';
+        }
+    </script>
+</body>
+</html>

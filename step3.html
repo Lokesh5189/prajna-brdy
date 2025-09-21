@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Prajna - Step 3</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts-bg">
+        <div class="bg-heart bg-heart-1">♥</div>
+        <div class="bg-heart bg-heart-2">♥</div>
+        <div class="bg-heart bg-heart-3">♥</div>
+        <div class="bg-heart bg-heart-4">♥</div>
+        <div class="bg-heart bg-heart-5">♥</div>
+        <div class="bg-heart bg-heart-6">♥</div>
+        <div class="bg-heart bg-heart-7">♥</div>
+        <div class="bg-heart bg-heart-8">♥</div>
+        <div class="bg-heart bg-heart-9">♥</div>
+        <div class="bg-heart bg-heart-10">♥</div>
+    </div>
+
+    <div class="container">
+        <!-- Floating background hearts -->
+        <div class="floating-hearts">
+            <div class="heart heart-1">♥</div>
+            <div class="heart heart-2">♥</div>
+            <div class="heart heart-3">♥</div>
+            <div class="heart heart-4">♥</div>
+            <div class="heart heart-5">♥</div>
+            <div class="heart heart-6">♥</div>
+            <div class="heart heart-7">♥</div>
+            <div class="heart heart-8">♥</div>
+        </div>
+
+        <div class="birthday-card step3-card">
+            <!-- Scattered hearts on the card -->
+            <div class="card-hearts">
+                <div class="card-heart card-heart-1">♥</div>
+                <div class="card-heart card-heart-2">♥</div>
+                <div class="card-heart card-heart-3">♥</div>
+                <div class="card-heart card-heart-4">♥</div>
+                <div class="card-heart card-heart-5">♥</div>
+                <div class="card-heart card-heart-6">♥</div>
+                <div class="card-heart card-heart-7">♥</div>
+                <div class="card-heart card-heart-8">♥</div>
+                <div class="card-heart card-heart-9">♥</div>
+                <div class="card-heart card-heart-10">♥</div>
+                <div class="card-heart card-heart-11">♥</div>
+                <div class="card-heart card-heart-12">♥</div>
+                <div class="card-heart card-heart-13">♥</div>
+                <div class="card-heart card-heart-14">♥</div>
+                <div class="card-heart card-heart-15">♥</div>
+            </div>
+            
+            <div class="card-header">
+                <div class="progress-bar">
+                    <div class="progress-fill step3-progress"></div>
+                </div>
+            </div>
+            
+            <div class="greeting-content">
+                <h1 class="birthday-title step3-title">For You, Prajna</h1>
+                <p class="instruction-text">Click on the heart to feel my love for you!</p>
+            </div>
+            
+            <div class="heart-container">
+                <div class="interactive-heart" id="mainHeart">
+                    <div class="heart-glow"></div>
+                    <div class="heart-core" onclick="showLove()">♥</div>
+                </div>
+                
+                <!-- Animated hearts that appear on click -->
+                <div class="love-hearts" id="loveHearts">
+                    <div class="love-heart love-heart-1">♥</div>
+                    <div class="love-heart love-heart-2">♥</div>
+                    <div class="love-heart love-heart-3">♥</div>
+                    <div class="love-heart love-heart-4">♥</div>
+                    <div class="love-heart love-heart-5">♥</div>
+                    <div class="love-heart love-heart-6">♥</div>
+                    <div class="love-heart love-heart-7">♥</div>
+                    <div class="love-heart love-heart-8">♥</div>
+                    <div class="love-heart love-heart-9">♥</div>
+                    <div class="love-heart love-heart-10">♥</div>
+                    <div class="love-heart love-heart-11">♥</div>
+                    <div class="love-heart love-heart-12">♥</div>
+                </div>
+            </div>
+            
+            <div class="message-box" id="messageBox">
+                <p class="love-message">Every beat of my heart whispers your name, Prajna.</p>
+            </div>
+            
+            <!-- Additional floating hearts that appear on click -->
+            <div class="extra-hearts" id="extraHearts">
+                <div class="extra-heart extra-heart-1">♥</div>
+                <div class="extra-heart extra-heart-2">♥</div>
+                <div class="extra-heart extra-heart-3">♥</div>
+                <div class="extra-heart extra-heart-4">♥</div>
+                <div class="extra-heart extra-heart-5">♥</div>
+                <div class="extra-heart extra-heart-6">♥</div>
+                <div class="extra-heart extra-heart-7">♥</div>
+                <div class="extra-heart extra-heart-8">♥</div>
+            </div>
+            
+            <button class="continue-button" onclick="nextStep()">Continue to Your Message</button>
+        </div>
+    </div>
+
+    <script>
+        function showLove() {
+            const mainHeart = document.getElementById('mainHeart');
+            const heartCore = document.querySelector('.heart-core');
+            const loveHearts = document.getElementById('loveHearts');
+            const extraHearts = document.getElementById('extraHearts');
+            const messageBox = document.getElementById('messageBox');
+            
+            // Add pulse animation to main heart
+            heartCore.classList.add('heart-pulse');
+            
+            // Show animated hearts immediately
+            loveHearts.classList.add('show-love');
+            
+            // Show extra floating hearts
+            extraHearts.classList.add('show');
+            
+            // Show message box with delay
+            setTimeout(() => {
+                messageBox.classList.add('show-message');
+            }, 800);
+            
+            // Reset after animation
+            setTimeout(() => {
+                heartCore.classList.remove('heart-pulse');
+            }, 1500);
+        }
+        
+        function nextStep() {
+            window.location.href = 'step4.html';
+        }
+    </script>
+</body>
+</html>

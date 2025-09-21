@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Special Message For You - Step 4</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts-bg">
+        <div class="bg-heart bg-heart-1">♥</div>
+        <div class="bg-heart bg-heart-2">♥</div>
+        <div class="bg-heart bg-heart-3">♥</div>
+        <div class="bg-heart bg-heart-4">♥</div>
+        <div class="bg-heart bg-heart-5">♥</div>
+        <div class="bg-heart bg-heart-6">♥</div>
+        <div class="bg-heart bg-heart-7">♥</div>
+        <div class="bg-heart bg-heart-8">♥</div>
+        <div class="bg-heart bg-heart-9">♥</div>
+        <div class="bg-heart bg-heart-10">♥</div>
+    </div>
+
+    <div class="container">
+        <div class="birthday-card step4-card">
+            <div class="card-header">
+                <div class="progress-bar">
+                    <div class="progress-fill step4-progress"></div>
+                </div>
+            </div>
+            
+            <div class="greeting-content">
+                <h1 class="birthday-title step4-title">My Special Message For You</h1>
+                
+                <!-- Profile Picture -->
+                <div class="profile-picture">
+                    <div class="profile-image">
+                        <img src="prajna.jpg" alt="Prajna" class="profile-photo">
+                    </div>
+                </div>
+                
+                <!-- Typing Message Box -->
+                <div class="typing-message-box" id="typingBox">
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                    <div class="message-content" id="messageContent">
+                        <span class="typing-text" id="typingText"></span>
+                        <span class="typing-cursor" id="typingCursor">|</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="continue-button" id="continueButton" onclick="nextStep()" style="display: none;">See Your Surprise</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+           
+            "Every day with you feels like a celebration...",
+            "You bring so much joy and happiness into my life...",
+        
+            "I'm so grateful to have you in my life...",
+            "You make everything better just by being you...",
+            "Happy Birthday, my amazing friend! 🎉"
+        ];
+
+        let currentMessageIndex = 0;
+        let currentCharIndex = 0;
+        let isTyping = false;
+        let typingSpeed = 50; // milliseconds per character
+        let pauseBetweenMessages = 2000; // 2 seconds pause between messages
+
+        function typeMessage() {
+            if (currentMessageIndex >= messages.length) {
+                // All messages typed, show continue button
+                document.getElementById('continueButton').style.display = 'block';
+                document.getElementById('typingIndicator').style.display = 'none';
+                return;
+            }
+
+            const currentMessage = messages[currentMessageIndex];
+            const typingText = document.getElementById('typingText');
+            const typingCursor = document.getElementById('typingCursor');
+            const typingIndicator = document.getElementById('typingIndicator');
+
+            if (currentCharIndex < currentMessage.length) {
+                // Show typing indicator
+                typingIndicator.style.display = 'flex';
+                
+                // Type next character
+                typingText.textContent = currentMessage.substring(0, currentCharIndex + 1);
+                currentCharIndex++;
+                
+                // Blink cursor
+                typingCursor.style.opacity = typingCursor.style.opacity === '0' ? '1' : '0';
+                
+                setTimeout(typeMessage, typingSpeed);
+            } else {
+                // Message complete, hide typing indicator
+                typingIndicator.style.display = 'none';
+                typingCursor.style.opacity = '1';
+                
+                // Wait before starting next message
+                setTimeout(() => {
+                    currentMessageIndex++;
+                    currentCharIndex = 0;
+                    typingText.textContent = '';
+                    typeMessage();
+                }, pauseBetweenMessages);
+            }
+        }
+
+        // Start typing animation when page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeMessage, 1000); // Start after 1 second
+        });
+
+        function nextStep() {
+            window.location.href = 'step5.html';
+        }
+    </script>
+</body>
+</html>
